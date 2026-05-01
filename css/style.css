@@ -107,97 +107,161 @@ p {
 
 /* --- Payment + Checkout styles --- */
 .payment-main {
-    padding: 2rem 0;
+    min-height: calc(100vh - 200px);
+    padding: 3rem 1rem;
+    background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
 }
 
 .payment-grid {
     display: grid;
-    grid-template-columns: 1fr 340px;
-    gap: 22px;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
     align-items: start;
 }
 
-.payment-form-area,
-.order-summary {
-    background: #ffffff;
-    border-radius: 14px;
-    border: 1px solid #e5e7eb;
-    padding: 1.4rem;
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+/* Payment form card */
+.payment-form-area {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
 .payment-form-area h2 {
-    margin-bottom: 1rem;
-    font-size: 1.9rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #0D1B2A;
+    margin-bottom: 0.5rem;
 }
 
 .checkout-steps {
-    color: #334155;
-    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.checkout-steps .step {
+    padding: 0.25rem 0.75rem;
+    background: #f1f5f9;
+    border-radius: 20px;
     font-weight: 600;
 }
 
+.checkout-steps .step.active {
+    background: #FF6B3D;
+    color: white;
+}
+
+.checkout-steps .separator {
+    color: #cbd5e1;
+}
+
 fieldset {
-    border: 1px solid #dbe2ee;
-    border-radius: 10px;
-    padding: 1rem;
-    margin-bottom: 1rem;
+    border: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
 }
 
 legend {
+    font-size: 1.1rem;
     font-weight: 700;
-    color: #0f172a;
+    color: #0D1B2A;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #f1f5f9;
+    width: 100%;
+}
+
+.radio-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
 }
 
 .radio-card {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 0.65rem 0.8rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    margin-bottom: 0.55rem;
+    padding: 1rem 1.25rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
     cursor: pointer;
-    transition: border-color 0.2s, background-color 0.2s;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.radio-card:hover {
+    border-color: #cbd5e1;
+    background: #f8fafc;
 }
 
 .radio-card input[type="radio"] {
+    margin-right: 0.75rem;
     accent-color: #FF6B3D;
+    transform: scale(1.2);
 }
 
-.radio-card:hover,
-.radio-card input[type="radio"]:checked + * {
-    background-color: #fff9f3;
-    border-color: #ffb095;
+.radio-card:has(input:checked) {
+    border-color: #FF6B3D;
+    background: #fff9f6;
+}
+
+.card-content {
+    flex: 1;
+}
+
+.card-title {
+    font-weight: 700;
+    color: #0D1B2A;
+    margin-bottom: 0.25rem;
+}
+
+.card-desc {
+    font-size: 0.85rem;
+    color: #64748b;
 }
 
 .form-group {
-    margin-bottom: 0.9rem;
+    margin-bottom: 1rem;
 }
 
-label {
+.form-group label {
     display: block;
-    margin-bottom: 0.35rem;
+    font-size: 0.875rem;
     font-weight: 600;
-    color: #0f172a;
+    color: #334155;
+    margin-bottom: 0.5rem;
 }
 
-input[type="text"],
-select {
+.form-group input {
     width: 100%;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    padding: 0.875rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #0D1B2A;
     background: #f8fafc;
-    color: #0f172a;
-    line-height: 1.35;
+    transition: all 0.3s ease;
 }
 
-input[type="text"]:focus,
-select:focus {
+.form-group input:focus {
     outline: none;
     border-color: #FF6B3D;
-    box-shadow: 0 0 0 3px rgba(255, 107, 61, 0.18);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 107, 61, 0.1);
+}
+
+.card-input-group {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 1rem;
 }
 
 .form-row {
@@ -212,24 +276,89 @@ select:focus {
 
 .btn-submit-payment {
     width: 100%;
-    margin-top: 0.8rem;
-    font-size: 1.05rem;
-    padding: 0.95rem;
-    border-radius: 10px;
+    padding: 1.125rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FF6B3D 0%, #e65f36 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-submit-payment:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 107, 61, 0.35);
 }
 
 .forgot-link {
     margin-left: 0.25rem;
-    color: #0D1B2A;
+    color: #FF6B3D;
     font-weight: 700;
 }
 
 .forgot-link:hover {
-    color: #FF6B3D;
+    color: #e65f36;
+}
+
+/* Order summary card */
+.order-summary {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 
+        0 4px 6px -1px rgba(0, 0, 0, 0.1),
+        0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    position: sticky;
+    top: 100px;
 }
 
 .order-summary h3 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #0D1B2A;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.summary-course {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background: #f8fafc;
+    border-radius: 12px;
     margin-bottom: 1rem;
+}
+
+.course-thumb {
+    width: 80px;
+    height: 60px;
+    background: linear-gradient(135deg, #FF6B3D 0%, #ff8f6b 100%);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 1.5rem;
+}
+
+.course-details h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0D1B2A;
+    margin-bottom: 0.25rem;
+}
+
+.course-details p {
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0;
 }
 
 .summary-details,
@@ -250,19 +379,38 @@ select:focus {
 }
 
 .price-item.total {
-    font-weight: 700;
-    font-size: 1.05rem;
+    border-top: 2px solid #f1f5f9;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0D1B2A;
+}
+
+.price-item.total span:last-child {
+    color: #FF6B3D;
 }
 
 .security-note {
-    margin-top: 1rem;
-    font-weight: 600;
-    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: #f0fdf4;
+    border-radius: 12px;
+    font-size: 0.875rem;
+    color: #166534;
 }
 
 @media (max-width: 1060px) {
     .payment-grid {
         grid-template-columns: 1fr;
+    }
+    
+    .order-summary {
+        position: relative;
+        top: 0;
     }
 }
 
@@ -328,7 +476,7 @@ select:focus {
 
 /* --- 3. HERO BANNER --- */
 .hero-banner {
-    background: url('hero-bg-mock.jpg') no-repeat center center/cover; /* Placeholder for a future image */
+    background: url('/picture/hero-bg-mock.jpg') no-repeat center center/cover; /* Placeholder for a future image */
     background-color: #0D1B2A; /* Fallback color */
     color: white;
     padding: 8rem 0;
@@ -877,7 +1025,7 @@ select:focus {
 /* --- Admin + Dashboard + Lesson + Payment improvements --- */
 .admin-wrapper,
 .dashboard-layout,
-.lesson-view-container,
+.lesson-view-container {
 .payment-main {
     display: grid;
     grid-template-columns: 280px 1fr;
@@ -1068,6 +1216,386 @@ select:focus {
     .admin-sidebar {
         width: 100%;
     }
+}
+
+/* ============================================
+   ENHANCED AUTH PAGES STYLES
+   Professional Design System v2.0
+   ============================================ */
+
+/* --- Auth Pages Container --- */
+.auth-main {
+    min-height: calc(100vh - 200px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+    background: linear-gradient(135deg, #0D1B2A 0%, #1B2838 50%, #0D1B2A 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background pattern overlay */
+.auth-main::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255, 107, 61, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 107, 61, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.03) 0%, transparent 30%);
+    pointer-events: none;
+}
+
+/* Decorative shapes */
+.auth-main::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border: 1px solid rgba(255, 107, 61, 0.1);
+    border-radius: 50%;
+    top: -200px;
+    right: -200px;
+    pointer-events: none;
+}
+
+.login-container,
+.signup-container {
+    width: 100%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.25),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    position: relative;
+    z-index: 1;
+}
+
+/* Header section */
+.auth-title {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #0D1B2A;
+    margin-bottom: 0.5rem;
+    text-align: center;
+    letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+    color: #64748b;
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Form styling */
+.auth-form .form-group {
+    margin-bottom: 1.25rem;
+}
+
+.auth-form label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.3px;
+}
+
+.auth-form input[type="text"],
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form input[type="tel"] {
+    width: 100%;
+    padding: 0.875rem 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #0D1B2A;
+    background: #f8fafc;
+    transition: all 0.3s ease;
+}
+
+.auth-form input:focus {
+    outline: none;
+    border-color: #FF6B3D;
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(255, 107, 61, 0.1);
+}
+
+.auth-form input::placeholder {
+    color: #94a3b8;
+}
+
+/* Form options (remember me, forgot password) */
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #64748b;
+    /* user-select: none; */
+}
+
+.checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    height: 20px;
+    width: 20px;
+    background-color: #e2e8f0;
+    border-radius: 5px;
+    margin-right: 10px;
+    position: relative;
+    transition: all 0.2s ease;
+}
+
+.checkbox-container:hover input ~ .checkmark {
+    background-color: #cbd5e1;
+}
+
+.checkbox-container input:checked ~ .checkmark {
+    background-color: #FF6B3D;
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+}
+
+.checkbox-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+.checkbox-container .checkmark:after {
+    left: 7px;
+    top: 3px;
+    width: 5px;
+    height: 10px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.forgot-link {
+    color: #FF6B3D;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-link:hover {
+    color: #e65f36;
+    text-decoration: underline;
+}
+
+/* Submit button */
+.btn-submit {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #FF6B3D 0%, #e65f36 100%);
+}
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(255, 107, 61, 0.35);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+/* Switch auth (login/signup toggle) */
+.switch-auth {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+}
+
+.switch-auth p {
+    color: #64748b;
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+.switch-auth a {
+    color: #FF6B3D;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.switch-auth a:hover {
+    color: #e65f36;
+    text-decoration: underline;
+}
+
+/* Social login options */
+.social-login {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.social-login-text {
+    color: #64748b;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.social-login-text::before,
+.social-login-text::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 30%;
+    height: 1px;
+    background: #e2e8f0;
+}
+
+.social-login-text::before {
+    left: 0;
+}
+
+.social-login-text::after {
+    right: 0;
+}
+
+.social-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.social-btn {
+    flex: 1;
+    max-width: 150px;
+    padding: 0.75rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    background: white;
+    color: #334155;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.social-btn:hover {
+    border-color: #0D1B2A;
+    background: #0D1B2A;
+    color: white;
+}
+
+/* ============================================
+   RESPONSIVE ENHANCEMENTS
+   ============================================ */
+
+@media (max-width: 768px) {
+    .login-container,
+    .signup-container {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+    }
+    
+    .auth-title {
+        font-size: 1.75rem;
+    }
+    
+    .card-input-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .radio-group {
+        grid-template-columns: 1fr;
+    }
+    
+    .payment-form-area {
+        padding: 1.5rem;
+    }
+    
+    .form-options {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-main {
+        padding: 1.5rem 0.5rem;
+    }
+    
+    .login-container,
+    .signup-container {
+        padding: 1.5rem;
+        border-radius: 16px;
+    }
+    
+    .social-buttons {
+        flex-direction: column;
+    }
+    
+    .social-btn {
+        max-width: 100%;
+    }
+}
+
+/* Auth Pages - Dark gradient background */
+.auth-main {
+    background: linear-gradient(135deg, #0D1B2A 0%, #1B2838 50%, #0D1B2A 100%);
+}
+
+/* Professional form cards */
+.login-container, .signup-container {
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Enhanced input focus */
+.auth-form input:focus {
+    border-color: #FF6B3D;
+    box-shadow: 0 0 0 4px rgba(255, 107, 61, 0.1);
+}
+
+/* Gradient submit buttons */
+.btn-submit {
+    background: linear-gradient(135deg, #FF6B3D 0%, #e65f36 100%);
 }
 
 
